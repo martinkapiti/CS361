@@ -1,0 +1,28 @@
+Test 1 - PASS - brotherof(john,X) = brotherof(Y,bill) gives X = bill and Y = john
+Test 2 - PASS - b = b is true
+Test 3 - PASS - man(X) = man(socrates) gives X = socrates
+Test 4 - PASS - after man(X) = man(socrates), mortal(X) is mortal(socrates)
+Test 5 - PASS - f(a,b) = f(a,b) is true
+Test 6 - PASS - X = X is true
+Test 7 - PASS - f(X,b) = f(a,Y) gives X = a and Y = b
+Test 8 - PASS - p(X,g(Y)) = p(a,g(b)) gives X = a and Y = b
+Test 9 - PASS - [X,Y] = [1,2] gives X = 1 and Y = 2
+Test 10 - PASS - a = b is false
+Test 11 - PASS - f(a) = g(a) is false
+Test 12 - PASS - brotherof(john,X) = sisterof(Y,bill) is false
+Test 13 - PASS - f(a) = f(a,b) is false (not the same number of arguments)
+Test 14 - PASS - f(a,X) = f(b,Y) is false
+Test 15 - PASS - john = 5 is false
+Test 16 - PASS - X = Y, Y = a gives X = a
+Test 17 - PASS - f(X,Y) = f(Y,a) gives X = a and Y = a
+Test 18 - PASS - f(X,X) = f(a,Y) gives X = a and Y = a
+Test 19 - PASS - f(X,X) = f(a,b) is false (X can not be a and b)
+Test 20 - PASS - X = f(Y), X = f(a) gives Y = a
+Test 21 - PASS - X = f(a), X = g(a) is false
+Test 22 - PASS - unify_with_occurs_check(X,f(X)) is false
+Test 23 - PASS - unify_with_occurs_check(X,f(Y)) gives X = f(Y)
+Test 24 - PASS - g(victoria,george5) = g(X,Y) gives X = victoria and Y = george5
+Test 25 - PASS - talkswith(Who,allen) = talkswith(Person1,Person2) gives Person2 = allen
+Test 26 - PASS - X == a is false when X has no value
+Test 27 - PASS - X = a, X == a is true
+unification_test: 27 tests, 0 failed

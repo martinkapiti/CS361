@@ -1,0 +1,15 @@
+// Scanner test: boolean literals
+// KAY is case-sensitive: only True and False are literals
+True
+False
+true
+false
+TRUE
+FALSE
+TrueFalse
+True1
+Falsey
+notTrue
+b := True;
+b := !False;
+(True&&False)||True

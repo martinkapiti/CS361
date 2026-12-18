@@ -1,0 +1,50 @@
+Standard ML of New Jersey [Version 110.99.8; 32-bit; April 25, 2025]
+[opening tuples_test.sml]
+[opening testing.sml]
+val counter = ref 1 : int ref
+val failed = ref 0 : int ref
+[autoloading]
+[library $SMLNJ-BASIS/basis.cm is stable]
+[library $SMLNJ-BASIS/(basis.cm):basis-common.cm is stable]
+[autoloading done]
+val test = fn : string * bool -> unit
+val summary = fn : string -> unit
+val close = fn : real * real -> bool
+val closelist = fn : real list * real list -> bool
+val upto = fn : int * int -> int list
+val it = () : unit
+[opening tuples.sml]
+val t1 = (1,2,3) : int * int * int
+val t2 = (4,(5,6)) : int * (real * int)
+val t3 = (7,8,"nine") : int * real * string
+val it = 1 : int
+val it = 4 : int
+val it = (5,6) : real * int
+val it = 6 : int
+val it = "nine" : string
+val it = () : unit
+Test 1 - PASS - #1(t1) = 1
+Test 2 - PASS - #2(t1) = 2
+Test 3 - PASS - #3(t1) = 3
+Test 4 - PASS - t1 = (1,2,3)
+Test 5 - PASS - t1 <> (3,2,1) because the order counts
+Test 6 - PASS - #1(t2) = 4
+Test 7 - PASS - #1(#2(t2)) = 5.0
+Test 8 - PASS - #2(#2(t2)) = 6
+Test 9 - PASS - #1(t3) = 7
+Test 10 - PASS - #2(t3) = 8.0
+Test 11 - PASS - #3(t3) = "nine"
+Test 12 - PASS - #1(t1) + #2(t1) + #3(t1) = 6
+Test 13 - PASS - #1(t2) + #2(#2(t2)) = 10
+Test 14 - PASS - #1(t3) + #1(t1) = 8
+Test 15 - PASS - (1,2) = (1,2)
+Test 16 - PASS - (1,2) <> (2,1)
+Test 17 - PASS - (1,(2,3)) = (1,(2,3))
+Test 18 - PASS - (1,"a",true) = (1,"a",true)
+Test 19 - PASS - (1,"a",true) <> (1,"a",false)
+val a = 1 : int
+val b = 2 : int
+val c = 3 : int
+Test 20 - PASS - val (a,b,c) = t1 gives a = 1, b = 2, c = 3
+tuples_test: 20 tests, 0 failed
+- - 

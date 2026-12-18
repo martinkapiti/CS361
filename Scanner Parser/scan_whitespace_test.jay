@@ -1,0 +1,11 @@
+// Scanner test: different kinds of whitespace
+
+
+   a
+		b
+  	  c  	  
+
+
+de
+ x   :=    5   ;   
+			

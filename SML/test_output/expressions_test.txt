@@ -1,0 +1,83 @@
+Standard ML of New Jersey [Version 110.99.8; 32-bit; April 25, 2025]
+[opening expressions_test.sml]
+[opening testing.sml]
+val counter = ref 1 : int ref
+val failed = ref 0 : int ref
+[autoloading]
+[library $SMLNJ-BASIS/basis.cm is stable]
+[library $SMLNJ-BASIS/(basis.cm):basis-common.cm is stable]
+[autoloading done]
+val test = fn : string * bool -> unit
+val summary = fn : string -> unit
+val close = fn : real * real -> bool
+val closelist = fn : real list * real list -> bool
+val upto = fn : int * int -> int list
+val it = () : unit
+[opening expressions.sml]
+val it = 3 : int
+val it = 5 : int
+[autoloading]
+[autoloading done]
+val it = 1.41421356237 : real
+val it = false : bool
+val it = false : bool
+val it = true : bool
+val it = ~1.2 : real
+val it = 1.5E12 : real
+val it = ~12 : int
+val it = 14 : int
+val it = 8 : int
+val it = true : bool
+val it = false : bool
+val it = "nine" : string
+val it = "" : string
+val three = 3 : int
+val it = 3 : int
+val five = 5 : int
+val it = 8 : int
+val it = () : unit
+Test 1 - PASS - 3 is 3
+Test 2 - PASS - 3+2 = 5
+Test 3 - PASS - 7-10 = ~3
+Test 4 - PASS - 6*7 = 42
+Test 5 - PASS - 7 div 2 = 3
+Test 6 - PASS - 7 mod 2 = 1
+Test 7 - PASS - 7.0/2.0 = 3.5
+Test 8 - PASS - 2+3*4 = 14 (* is done before +)
+Test 9 - PASS - (2+3)*4 = 20
+Test 10 - PASS - 1 div 0 raises the exception Div
+Test 11 - PASS - Math.sqrt(2.0) = 1.41421356237309
+Test 12 - PASS - Math.sqrt(16.0) = 4.0
+Test 13 - PASS - Math.sqrt(0.0) = 0.0
+Test 14 - PASS - not(true) = false
+Test 15 - PASS - not(false) = true
+Test 16 - PASS - true andalso false = false
+Test 17 - PASS - true andalso true = true
+Test 18 - PASS - false andalso true = false
+Test 19 - PASS - false andalso false = false
+Test 20 - PASS - true orelse false = true
+Test 21 - PASS - false orelse true = true
+Test 22 - PASS - true orelse true = true
+Test 23 - PASS - false orelse false = false
+Test 24 - PASS - not(true andalso false) = true
+Test 25 - PASS - ~1.2 is a negative real
+Test 26 - PASS - ~1.2 + 1.2 = 0.0
+Test 27 - PASS - 1.5e12 = 1500000000000.0
+Test 28 - PASS - ~12 is a negative int
+Test 29 - PASS - ~12 + 12 = 0
+Test 30 - PASS - 14 = 14
+Test 31 - PASS - 3+5 = 8
+Test 32 - PASS - true = true
+Test 33 - PASS - true <> false
+Test 34 - PASS - "nine" = "nine"
+Test 35 - PASS - "nine" has 4 characters
+Test 36 - PASS - "" has 0 characters
+Test 37 - PASS - "nine" <> ""
+Test 38 - PASS - "ni" ^ "ne" = "nine"
+Test 39 - PASS - three = 3
+Test 40 - PASS - five = 5
+Test 41 - PASS - three + five = 8
+Test 42 - PASS - three * five = 15
+Test 43 - PASS - five - three = 2
+expressions_test: 43 tests, 0 failed
+- - 

@@ -1,0 +1,94 @@
+Standard ML of New Jersey [Version 110.99.8; 32-bit; April 25, 2025]
+[opening functions_test.sml]
+[opening testing.sml]
+val counter = ref 1 : int ref
+val failed = ref 0 : int ref
+[autoloading]
+[library $SMLNJ-BASIS/basis.cm is stable]
+[library $SMLNJ-BASIS/(basis.cm):basis-common.cm is stable]
+[autoloading done]
+val test = fn : string * bool -> unit
+val summary = fn : string -> unit
+val close = fn : real * real -> bool
+val closelist = fn : real list * real list -> bool
+val upto = fn : int * int -> int list
+val it = () : unit
+[opening functions.sml]
+val f = fn : real * real -> real
+val double = fn : int -> int
+val it = 444 : int
+val max = fn : int * int * int -> int
+val it = 3 : int
+val factorial = fn : int -> int
+val it = 120 : int
+val it = 3628800 : int
+val gcd = fn : int * int -> int
+val it = 6 : int
+val it = 1 : int
+val it = 1 : int
+val it = 5 : int
+val it = () : unit
+Test 1 - PASS - f(2.0,3.0) = 8.5
+Test 2 - PASS - f(0.0,0.0) = 1.5
+Test 3 - PASS - f(1.0,1.0) = 3.5
+Test 4 - PASS - f(1.5,0.0) = 3.75
+Test 5 - PASS - f(~1.0,2.5) = 5.0
+Test 6 - PASS - f(~2.0,~5.5) = 0.0
+Test 7 - PASS - f(10.0,0.5) = 102.0
+Test 8 - PASS - f(3.0,1.0) = f(~3.0,1.0) because x is squared
+Test 9 - PASS - double(222) = 444
+Test 10 - PASS - double(0) = 0
+Test 11 - PASS - double(1) = 2
+Test 12 - PASS - double(~5) = ~10
+Test 13 - PASS - double(1000000) = 2000000
+Test 14 - PASS - double(double(3)) = 12
+Test 15 - PASS - double(7) = 7+7
+Test 16 - PASS - max(3,2,2) = 3
+Test 17 - PASS - max(3,1,2) = 3
+Test 18 - PASS - max(1,3,2) = 3
+Test 19 - PASS - max(1,2,3) = 3
+Test 20 - PASS - max(3,2,1) = 3
+Test 21 - PASS - max(2,3,1) = 3
+Test 22 - PASS - max(2,1,3) = 3
+Test 23 - PASS - max(3,3,1) = 3
+Test 24 - PASS - max(3,1,3) = 3
+Test 25 - PASS - max(1,3,3) = 3
+Test 26 - PASS - max(2,2,2) = 2
+Test 27 - PASS - max(0,0,0) = 0
+Test 28 - PASS - max(~1,~2,~3) = ~1
+Test 29 - PASS - max(~3,~2,~1) = ~1
+Test 30 - PASS - max(~5,0,~1) = 0
+Test 31 - PASS - max(~7,~7,~7) = ~7
+Test 32 - PASS - max(100,~100,50) = 100
+Test 33 - PASS - factorial(5) = 120
+Test 34 - PASS - factorial(10) = 3628800
+Test 35 - PASS - factorial(0) = 1
+Test 36 - PASS - factorial(1) = 1
+Test 37 - PASS - factorial(2) = 2
+Test 38 - PASS - factorial(3) = 6
+Test 39 - PASS - factorial(4) = 24
+Test 40 - PASS - factorial(6) = 720
+Test 41 - PASS - factorial(12) = 479001600
+Test 42 - PASS - factorial(7) = 7*factorial(6)
+Test 43 - PASS - factorial(12) is smaller than the biggest int
+Test 44 - PASS - factorial(13) raises the exception Overflow
+Test 45 - PASS - gcd(12,30) = 6
+Test 46 - PASS - gcd(1,20) = 1
+Test 47 - PASS - gcd(126,2357) = 1
+Test 48 - PASS - gcd(125,56345) = 5
+Test 49 - PASS - gcd(7,7) = 7
+Test 50 - PASS - gcd(1,1) = 1
+Test 51 - PASS - gcd(30,12) = 6
+Test 52 - PASS - gcd(20,1) = 1
+Test 53 - PASS - gcd(56345,125) = gcd(125,56345)
+Test 54 - PASS - gcd(30,12) = gcd(18,12)
+Test 55 - PASS - gcd(100,10) = 10
+Test 56 - PASS - gcd(10,100) = 10
+Test 57 - PASS - gcd(17,5) = 1
+Test 58 - PASS - gcd(13,13) = 13
+Test 59 - PASS - gcd(48,36) = 12
+Test 60 - PASS - gcd(270,192) = 6
+Test 61 - PASS - gcd(1071,462) = 21
+Test 62 - PASS - gcd(1024,768) = 256
+functions_test: 62 tests, 0 failed
+- - 

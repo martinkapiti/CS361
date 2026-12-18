@@ -1,0 +1,3 @@
+void main () {
+    integer x;
+    x := 1

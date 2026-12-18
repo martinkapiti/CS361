@@ -1,0 +1,22 @@
+Test 1 - PASS - likes(john,mary) is true
+Test 2 - PASS - likes(mary,sue) is true
+Test 3 - PASS - likes(mary,tom) is true
+Test 4 - PASS - there are 3 facts for likes
+Test 5 - PASS - likes(mary,X) gives X = sue and X = tom
+Test 6 - PASS - likes(john,X) gives only X = mary
+Test 7 - PASS - likes(X,mary) gives only X = john
+Test 8 - PASS - likes(X,tom) gives only X = mary
+Test 9 - PASS - likes(sue,X) gives no answer
+Test 10 - PASS - likes(X,john) gives no answer
+Test 11 - PASS - likes(X,Y) gives the 3 facts in the order they are defined
+Test 12 - PASS - likes(mary,john) is false (likes is only one way)
+Test 13 - PASS - likes(john,sue) is false
+Test 14 - PASS - likes(tom,mary) is false
+Test 15 - PASS - likes(mary,mary) is false
+Test 16 - PASS - likes(bob,mary) is false (bob is not in the file)
+Test 17 - PASS - likes(mary,Sue) gives an answer because Sue is a variable
+Test 18 - PASS - likes(mary,_) is true (mary likes someone)
+Test 19 - PASS - likes(_,mary) is true (someone likes mary)
+Test 20 - PASS - likes(tom,_) is false (tom does not like anyone)
+Test 21 - PASS - likes(X,Y),likes(Y,tom) gives X = john and Y = mary
+likes_test: 21 tests, 0 failed

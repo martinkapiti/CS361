@@ -1,0 +1,52 @@
+Standard ML of New Jersey [Version 110.99.8; 32-bit; April 25, 2025]
+[opening patterns_test.sml]
+[opening testing.sml]
+val counter = ref 1 : int ref
+val failed = ref 0 : int ref
+[autoloading]
+[library $SMLNJ-BASIS/basis.cm is stable]
+[library $SMLNJ-BASIS/(basis.cm):basis-common.cm is stable]
+[autoloading done]
+val test = fn : string * bool -> unit
+val summary = fn : string -> unit
+val close = fn : real * real -> bool
+val closelist = fn : real list * real list -> bool
+val upto = fn : int * int -> int list
+val it = () : unit
+[opening patterns.sml]
+val reverse = fn : 'a list -> 'a list
+val fact = fn : int -> int
+val reverse1 = fn : 'a list -> 'a list
+val it = () : unit
+Test 1 - PASS - reverse[1,2,3] = [3,2,1]
+Test 2 - PASS - reverse nil = nil
+Test 3 - PASS - reverse[1] = [1]
+Test 4 - PASS - reverse[1,2] = [2,1]
+Test 5 - PASS - reverse["a","b","c"] = ["c","b","a"]
+Test 6 - PASS - reverse[[1,2],[3]] = [[3],[1,2]]
+Test 7 - PASS - reverse(reverse[1,2,3,4]) = [1,2,3,4]
+Test 8 - PASS - reverse gives the same answer as the predefined rev
+Test 9 - PASS - hd(reverse(upto(1,200))) = 200
+Test 10 - PASS - reverse[1.0,2.0,3.0] = [3.0,2.0,1.0]
+Test 11 - PASS - fact(0) = 1
+Test 12 - PASS - fact(1) = 1
+Test 13 - PASS - fact(2) = 2
+Test 14 - PASS - fact(3) = 6
+Test 15 - PASS - fact(4) = 24
+Test 16 - PASS - fact(5) = 120
+Test 17 - PASS - fact(10) = 3628800
+Test 18 - PASS - fact(12) = 479001600
+Test 19 - PASS - fact(7) = 7*fact(6)
+Test 20 - PASS - reverse1[1.0,2.0,3.0] = [3.0,2.0,1.0]
+Test 21 - PASS - reverse1[1.5] = [1.5]
+Test 22 - PASS - reverse1 nil = nil for a list of reals
+Test 23 - PASS - reverse1[2.5,~2.5] = [~2.5,2.5]
+Test 24 - PASS - reverse1(reverse1[1.1,2.2,3.3]) = [1.1,2.2,3.3]
+Test 25 - PASS - reverse1[1,2,3] = [3,2,1]
+Test 26 - PASS - reverse1 nil = nil
+Test 27 - PASS - reverse1["a","b"] = ["b","a"]
+Test 28 - PASS - reverse1[true,false] = [false,true]
+Test 29 - PASS - reverse1 gives the same answer as reverse
+Test 30 - PASS - hd(reverse1(upto(1,200))) = 200
+patterns_test: 30 tests, 0 failed
+- - 

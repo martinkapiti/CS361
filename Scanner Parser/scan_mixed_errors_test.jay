@@ -1,0 +1,13 @@
+// Scanner test: illegal characters next to valid tokens
+a@b
+5#
+@if
+if@
+x:=5@
+#;
+(@)
+a ? b : c
+x = 5;
+a : = b
+& &
+| |

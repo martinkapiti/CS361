@@ -1,0 +1,25 @@
+// Scanner test: a complete KAY program using every kind of token
+void main () {
+	integer i, n, sum;
+	int count;
+	bool done, flag;
+
+	// set starting values
+	i := 0;
+	n := 100;
+	sum := 0;
+	done := False;
+	flag := True;
+
+	while (i <= n && !done) {
+		sum := sum + i * 2 - 1 / 1;
+		if (sum > 1000 || i == 50) {
+			done := True;
+		} else {
+			count := count + 1;
+		}
+		if (i != n) i := i + 1;
+		if (i >= n) flag := False;
+		if (i < 0) i := 0; else i := i;
+	}
+}

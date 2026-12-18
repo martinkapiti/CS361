@@ -1,0 +1,56 @@
+Test 1 - PASS - speaks(allen,russian) is true
+Test 2 - PASS - speaks(bob,english) is true
+Test 3 - PASS - speaks(mary,russian) is true
+Test 4 - PASS - speaks(mary,english) is true
+Test 5 - PASS - speaks(allen,english) is false
+Test 6 - PASS - speaks(bob,russian) is false
+Test 7 - PASS - speaks(mary,L) gives L = russian and L = english
+Test 8 - PASS - speaks(P,russian) gives P = allen and P = mary
+Test 9 - PASS - speaks(P,english) gives P = bob and P = mary
+Test 10 - PASS - speaks(P,spanish) gives no answer
+Test 11 - PASS - talkswith(bob,allen) is false
+Test 12 - PASS - talkswith(Who,allen) gives only Who = mary
+Test 13 - PASS - talkswith(allen,bob) is false
+Test 14 - PASS - talkswith(allen,mary) is true (russian)
+Test 15 - PASS - talkswith(mary,allen) is true (russian)
+Test 16 - PASS - talkswith(bob,mary) is true (english)
+Test 17 - PASS - talkswith(mary,bob) is true (english)
+Test 18 - PASS - talkswith(mary,mary) is false
+Test 19 - PASS - talkswith(allen,allen) is false
+Test 20 - PASS - talkswith(bob,bob) is false
+Test 21 - PASS - talkswith(X,X) gives no answer
+Test 22 - PASS - talkswith(john,mary) is false
+Test 23 - PASS - talkswith(mary,john) is false
+Test 24 - PASS - talkswith(Who,bob) gives only Who = mary
+Test 25 - PASS - talkswith(Who,mary) gives Who = allen and Who = bob
+Test 26 - PASS - talkswith(allen,Who) gives only Who = mary
+Test 27 - PASS - talkswith(bob,Who) gives only Who = mary
+Test 28 - PASS - talkswith(mary,Who) gives Who = allen and Who = bob
+Test 29 - PASS - talkswith(X,Y) gives the 4 pairs
+%     speaks/2 [user]: [all]
+%     talkswith/2 [user]: [all]
+Trace of talkswith(bob,allen):
+[Thread main]  T [35] Call: talkswith(bob, allen)
+[Thread main]  T [42] Call: speaks(bob, _1952)
+[Thread main]  T [42 +0.1ms] Exit: speaks(bob, english)
+[Thread main]  T [42] Call: speaks(allen, english)
+[Thread main]  T [42 +0.0ms] Fail: speaks(allen, english)
+[Thread main]  T [35 +0.2ms] Fail: talkswith(bob, allen)
+Trace of talkswith(Who,allen):
+[Thread main]  T [34] Call: talkswith(_6468, allen)
+[Thread main]  T [41] Call: speaks(_6468, _7474)
+[Thread main]  T [41 +0.0ms] Exit: speaks(allen, russian)
+[Thread main]  T [41] Call: speaks(allen, russian)
+[Thread main]  T [41 +0.0ms] Exit: speaks(allen, russian)
+[Thread main]  T [41 +0.1ms] Redo: speaks(allen, russian)
+[Thread main]  T [41 +0.1ms] Exit: speaks(bob, english)
+[Thread main]  T [41] Call: speaks(allen, english)
+[Thread main]  T [41 +0.0ms] Fail: speaks(allen, english)
+[Thread main]  T [41 +0.1ms] Redo: speaks(bob, english)
+[Thread main]  T [41 +0.2ms] Exit: speaks(mary, russian)
+[Thread main]  T [41] Call: speaks(allen, russian)
+[Thread main]  T [41 +0.0ms] Exit: speaks(allen, russian)
+[Thread main]  T [34 +0.3ms] Exit: talkswith(mary, allen)
+%     speaks/2 [user] Not tracing
+%     talkswith/2 [user] Not tracing
+talkswith_test: 29 tests, 0 failed

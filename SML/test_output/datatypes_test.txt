@@ -1,0 +1,69 @@
+Standard ML of New Jersey [Version 110.99.8; 32-bit; April 25, 2025]
+[opening datatypes_test.sml]
+[opening testing.sml]
+val counter = ref 1 : int ref
+val failed = ref 0 : int ref
+[autoloading]
+[library $SMLNJ-BASIS/basis.cm is stable]
+[library $SMLNJ-BASIS/(basis.cm):basis-common.cm is stable]
+[autoloading done]
+val test = fn : string * bool -> unit
+val summary = fn : string -> unit
+val close = fn : real * real -> bool
+val closelist = fn : real list * real list -> bool
+val upto = fn : int * int -> int list
+val it = () : unit
+[opening datatypes.sml]
+datatype Nat = Suc of Nat | Zero
+val plus = fn : Nat -> Nat -> Nat
+val it = Suc (Suc Zero) : Nat
+val times = fn : Nat -> Nat -> Nat
+val it = Suc Zero : Nat
+val natint = fn : Nat -> int
+val it = 3 : int
+val intnat = fn : int -> Nat
+val it = Suc (Suc (Suc Zero)) : Nat
+val it = () : unit
+val one = Suc Zero : Nat
+val two = Suc (Suc Zero) : Nat
+val three = Suc (Suc (Suc Zero)) : Nat
+val allpairs = fn : (int * int -> bool) * int * int * int -> bool
+Test 1 - PASS - natint Zero = 0
+Test 2 - PASS - natint(Suc(Zero)) = 1
+Test 3 - PASS - natint(Suc(Suc(Suc(Zero)))) = 3
+Test 4 - PASS - intnat 0 = Zero
+Test 5 - PASS - intnat 1 = Suc(Zero)
+Test 6 - PASS - intnat(3) = Suc(Suc(Suc(Zero)))
+val sameint = fn : int * int -> bool
+Test 7 - PASS - natint(intnat(n)) = n for all the n from 0 to 100
+Test 8 - PASS - intnat(natint(three)) = three
+Test 9 - PASS - plus (Suc(Zero)) (Suc(Zero)) = Suc(Suc(Zero))
+Test 10 - PASS - plus Zero Zero = Zero
+Test 11 - PASS - plus three Zero = three
+Test 12 - PASS - plus Zero three = three
+Test 13 - PASS - plus one two = three
+Test 14 - PASS - plus two one = three
+Test 15 - PASS - natint(plus two three) = 5
+Test 16 - PASS - plus one (plus one one) = plus (plus one one) one
+val plusok = fn : int * int -> bool
+Test 17 - PASS - plus is the same as + for all the a and b from 0 to 12
+val pluscommut = fn : int * int -> bool
+Test 18 - PASS - plus a b = plus b a for all the a and b from 0 to 12
+Test 19 - PASS - times (Suc(Zero)) (Suc(Zero)) = Suc(Zero)
+Test 20 - PASS - times Zero Zero = Zero
+Test 21 - PASS - times three Zero = Zero
+Test 22 - PASS - times Zero three = Zero
+Test 23 - PASS - times three one = three
+Test 24 - PASS - times one three = three
+Test 25 - PASS - natint(times two three) = 6
+Test 26 - PASS - natint(times three three) = 9
+Test 27 - PASS - times two two = plus two two
+val timesok = fn : int * int -> bool
+Test 28 - PASS - times is the same as * for all the a and b from 0 to 12
+val timescommut = fn : int * int -> bool
+Test 29 - PASS - times a b = times b a for all the a and b from 0 to 12
+Test 30 - PASS - times two (plus one two) = plus (times two one) (times two two)
+val addtwo = fn : Nat -> Nat
+Test 31 - PASS - (plus two) one = three
+datatypes_test: 31 tests, 0 failed
+- - 

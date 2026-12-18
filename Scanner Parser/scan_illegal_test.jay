@@ -1,0 +1,17 @@
+// Scanner test: characters that are not part of KAY
+#
+$
+%
+^
+~
+?
+.
+"hello"
+'c'
+[
+]
+\
+`
+a # b
+x := 5 % 2;
+arr[0]

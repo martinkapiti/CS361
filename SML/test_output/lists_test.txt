@@ -1,0 +1,128 @@
+Standard ML of New Jersey [Version 110.99.8; 32-bit; April 25, 2025]
+[opening lists_test.sml]
+[opening testing.sml]
+val counter = ref 1 : int ref
+val failed = ref 0 : int ref
+[autoloading]
+[library $SMLNJ-BASIS/basis.cm is stable]
+[library $SMLNJ-BASIS/(basis.cm):basis-common.cm is stable]
+[autoloading done]
+val test = fn : string * bool -> unit
+val summary = fn : string -> unit
+val close = fn : real * real -> bool
+val closelist = fn : real list * real list -> bool
+val upto = fn : int * int -> int list
+val it = () : unit
+[opening lists.sml]
+val it = [1,2,3] : int list
+val it = [true,false,true] : bool list
+val it = [[1,2,3],[4,5],[6]] : int list list
+val it = [] : 'a list
+val it = [] : 'a list
+val it = 1 : int
+val it = [1,2] : int list
+val it = [2,3] : int list
+val it = [[3]] : int list list
+val it = fn : 'a list -> 'a
+val it = fn : 'a list -> 'a list
+val it = [5] : int list
+val it = [1,2,3] : int list
+val it = [[1,2],[3],[4,5,6,7]] : int list list
+val it = true : bool
+val it = false : bool
+val it = true : bool
+val it = true : bool
+lists.sml:73.23 Warning: calling polyEqual
+val concat = fn : ''a list * ''a list -> ''a list
+val it = [1,2,3,4,5] : int list
+val it = [1,2] : int list
+val it = [1,2] : int list
+val it = [1,2,3] : int list
+val it = [1,2,3,4,5] : int list
+lists.sml:94.7 Warning: calling polyEqual
+val length = fn : ''a list -> int
+val it = 3 : int
+val it = 4 : int
+val it = 0 : int
+val doubleall = fn : int list -> int list
+val it = [2,6,10,14] : int list
+lists.sml:116.7 Warning: calling polyEqual
+val reverse = fn : ''a list -> ''a list
+val it = [3,2,1] : int list
+val it = false : bool
+val it = false : bool
+val it = true : bool
+val it = () : unit
+Test 1 - PASS - hd[1,2,3] = 1
+Test 2 - PASS - hd[[1,2],[3]] = [1,2]
+Test 3 - PASS - hd[7] = 7
+Test 4 - PASS - tl[1,2,3] = [2,3]
+Test 5 - PASS - tl[[1,2],[3]] = [[3]]
+Test 6 - PASS - tl[1] = []
+Test 7 - PASS - hd(tl[1,2,3]) = 2
+Test 8 - PASS - hd(x)::tl(x) = x for x = [1,2,3]
+Test 9 - PASS - hd[] raises the exception Empty
+Test 10 - PASS - tl[] raises the exception Empty
+Test 11 - PASS - 5::[] = [5]
+Test 12 - PASS - 1::[2,3] = [1,2,3]
+Test 13 - PASS - [1,2]::[[3],[4,5,6,7]] = [[1,2],[3],[4,5,6,7]]
+Test 14 - PASS - 1::2::3::[] = [1,2,3]
+Test 15 - PASS - "a"::["b"] = ["a","b"]
+Test 16 - PASS - [1,2,3] = [1,2,3]
+Test 17 - PASS - [1,2] = [2,1] is false
+Test 18 - PASS - [1,2,3] = 1::[2,3]
+Test 19 - PASS - nil = []
+Test 20 - PASS - (1,2) = (2,3) is false
+Test 21 - PASS - [1,2] = [1,2,3] is false
+Test 22 - PASS - [1,2] <> [1,2,3]
+Test 23 - PASS - concat([1,2],[3]) = [1,2,3]
+Test 24 - PASS - concat([1,2],[3,4,5]) = [1,2,3,4,5]
+Test 25 - PASS - concat([],[1,2]) = [1,2]
+Test 26 - PASS - concat([1,2],[]) = [1,2]
+Test 27 - PASS - concat([],[]) = []
+Test 28 - PASS - concat([1],[2]) = [1,2]
+Test 29 - PASS - concat([1,2],[1,2]) = [1,2,1,2]
+Test 30 - PASS - concat(["a","b"],["c"]) = ["a","b","c"]
+Test 31 - PASS - concat([true],[false]) = [true,false]
+Test 32 - PASS - concat([[1,2]],[[3],[4]]) = [[1,2],[3],[4]]
+Test 33 - PASS - concat([(1,2)],[(3,4)]) = [(1,2),(3,4)]
+Test 34 - PASS - concat([1,2],[3,4,5]) = [1,2] @ [3,4,5]
+Test 35 - PASS - concat(upto(1,50),upto(51,100)) = upto(1,100)
+Test 36 - PASS - concat(concat([1],[2]),[3]) = concat([1],concat([2],[3]))
+Test 37 - PASS - length[1,2,3] = 3
+Test 38 - PASS - length[[5],[4],[3],[2,1]] = 4
+Test 39 - PASS - length[] = 0
+Test 40 - PASS - length[7] = 1
+Test 41 - PASS - length["a","b"] = 2
+Test 42 - PASS - length[[]] = 1 (a list that has 1 empty list)
+Test 43 - PASS - length(upto(1,100)) = 100
+Test 44 - PASS - length(upto(1,1000)) = 1000
+[autoloading]
+[autoloading done]
+Test 45 - PASS - length gives the same answer as the predefined List.length
+Test 46 - PASS - length(concat([1,2],[3,4,5])) = length[1,2] + length[3,4,5]
+Test 47 - PASS - doubleall[1,3,5,7] = [2,6,10,14]
+Test 48 - PASS - doubleall[] = []
+Test 49 - PASS - doubleall[0] = [0]
+Test 50 - PASS - doubleall[5] = [10]
+Test 51 - PASS - doubleall[~1,~2] = [~2,~4]
+Test 52 - PASS - doubleall[2,2,2] = [4,4,4]
+Test 53 - PASS - doubleall(doubleall[1,2]) = [4,8]
+Test 54 - PASS - length(doubleall(upto(1,100))) = 100
+Test 55 - PASS - hd(doubleall(upto(1,100))) = 2
+Test 56 - PASS - reverse[1,2,3] = [3,2,1]
+Test 57 - PASS - reverse nil = nil
+Test 58 - PASS - reverse[1] = [1]
+Test 59 - PASS - reverse[1,2] = [2,1]
+Test 60 - PASS - reverse[1,2,1] = [1,2,1]
+Test 61 - PASS - reverse[5,5,5] = [5,5,5]
+Test 62 - PASS - reverse["a","b","c"] = ["c","b","a"]
+Test 63 - PASS - reverse[true,false] = [false,true]
+Test 64 - PASS - reverse[[1,2],[3]] = [[3],[1,2]]
+Test 65 - PASS - reverse(reverse[1,2,3,4]) = [1,2,3,4]
+Test 66 - PASS - reverse gives the same answer as the predefined rev
+Test 67 - PASS - hd(reverse(upto(1,200))) = 200
+Test 68 - PASS - length(reverse(upto(1,200))) = 200
+Test 69 - PASS - reverse(concat([1,2],[3,4])) = concat(reverse[3,4],reverse[1,2])
+lists_test: 69 tests, 0 failed
+- - 

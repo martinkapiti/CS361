@@ -1,0 +1,71 @@
+Test 1 - PASS - f(0,Y) gives Y = 1
+Test 2 - PASS - f(0,Y) gives only one answer
+Test 3 - PASS - f(3,Y) gives Y = 5
+Test 4 - PASS - f(1,Y) gives Y = 5
+Test 5 - PASS - f(100,Y) gives only Y = 5
+Test 6 - PASS - f(0,1) is true
+Test 7 - PASS - f(7,5) is true
+Test 8 - PASS - f(0,5) is false
+Test 9 - PASS - f(7,1) is false
+Test 10 - PASS - f(7,6) is false
+Test 11 - PASS - f(-2,Y) gives no answer
+Test 12 - PASS - f(a,Y) gives an error
+Test 13 - PASS - f(X,5) gives an error because X has no value for X>0
+Test 14 - PASS - g(3,Y) gives Y = 6
+Test 15 - PASS - g(0,Y) gives Y = 0
+Test 16 - PASS - g(1,Y) gives Y = 2
+Test 17 - PASS - g(-4,Y) gives Y = -8
+Test 18 - PASS - g(2.5,Y) gives Y = 5.0
+Test 19 - PASS - g(1000000,Y) gives Y = 2000000
+Test 20 - PASS - g(3,6) is true
+Test 21 - PASS - g(3,7) is false
+Test 22 - PASS - g(3,Y) gives only one answer
+Test 23 - PASS - g(X,6) gives an error
+Test 24 - PASS - factorial(0,X) gives X = 1
+Test 25 - PASS - factorial(1,X) gives X = 1
+Test 26 - PASS - factorial(2,X) gives X = 2
+Test 27 - PASS - factorial(3,X) gives X = 6
+Test 28 - PASS - factorial(4,X) gives X = 24 (the example of the trace slide)
+Test 29 - PASS - factorial(5,X) gives X = 120
+Test 30 - PASS - factorial(10,X) gives X = 3628800
+Test 31 - PASS - factorial(20,X) gives X = 2432902008176640000
+Test 32 - PASS - factorial(25,X) gives X = 15511210043330985984000000
+Test 33 - PASS - factorial(6,X) gives 6 * factorial(5)
+Test 34 - PASS - factorial(4,24) is true
+Test 35 - PASS - factorial(4,25) is false
+Test 36 - PASS - factorial(0,0) is false
+Test 37 - PASS - factorial(0,X) gives only one answer
+Test 38 - PASS - factorial(5,X) gives only one answer
+Test 39 - PASS - factorial(-1,X) gives no answer
+Test 40 - PASS - factorial(-5,X) gives no answer
+Test 41 - PASS - fib(0,R) gives R = 1
+Test 42 - PASS - fib(1,R) gives R = 1
+Test 43 - PASS - fib(2,R) gives R = 2
+Test 44 - PASS - fib(3,R) gives R = 3
+Test 45 - PASS - fib(4,R) gives R = 5
+Test 46 - PASS - fib(5,R) gives R = 8
+Test 47 - PASS - fib(6,R) gives R = 13
+Test 48 - PASS - fib(10,R) gives R = 89
+Test 49 - PASS - fib(15,R) gives R = 987
+Test 50 - PASS - fib(20,R) gives R = 10946
+Test 51 - PASS - fib(9,R) gives fib(8) + fib(7)
+Test 52 - PASS - fib(5,8) is true
+Test 53 - PASS - fib(5,9) is false
+Test 54 - PASS - fib(0,R) gives only one answer
+Test 55 - PASS - fib(1,R) gives only one answer
+Test 56 - PASS - fib(10,R) gives only one answer
+Test 57 - PASS - fib(-1,R) gives no answer
+Trace of factorial(4,X):
+%     factorial/2 [user]: [all]
+[Thread main]  T [34] Call: factorial(4, _30776)
+[Thread main]  T [41] Call: factorial(3, _31780)
+[Thread main]  T [48] Call: factorial(2, _32728)
+[Thread main]  T [55] Call: factorial(1, _33676)
+[Thread main]  T [62] Call: factorial(0, _34624)
+[Thread main]  T [62 +0.0ms] Exit: factorial(0, 1)
+[Thread main]  T [55 +0.1ms] Exit: factorial(1, 1)
+[Thread main]  T [48 +0.1ms] Exit: factorial(2, 2)
+[Thread main]  T [41 +0.1ms] Exit: factorial(3, 6)
+[Thread main]  T [34 +0.2ms] Exit: factorial(4, 24)
+%     factorial/2 [user] Not tracing
+functions_test: 57 tests, 0 failed

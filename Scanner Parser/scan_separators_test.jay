@@ -1,0 +1,10 @@
+// Scanner test: separators
+(((
+)))
+{{}}
+;;;
+,,,
+(){};,
+a,b;c
+f(x,y)
+{;}

@@ -1,0 +1,5 @@
+// Scanner test: a file that contains only comments
+// there should be no tokens printed
+//
+//// many slashes
+//   if while main void := == != && ||

@@ -1,0 +1,13 @@
+// Scanner test: comments
+// two comment lines
+// in a row
+a // comment right after a token
+b// comment with no space before it
+// comment containing keywords and operators: if while := == && ||
+c / d
+e/f
+/ / this is two division operators, not a comment
+/// three slashes is still a comment
+	// comment indented with a tab
+g := h // comment at the end of an assignment
+// the file ends with a comment and no newline

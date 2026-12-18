@@ -1,0 +1,19 @@
+// Scanner test: operators next to each other
+<<=
+>>=
+<=>
+<>=
+!!
+!==
+===
+:==
+::=
+&&&
+|||
+&|
+--
++-
+a<-b
+a>-1
+x:=-5
+a<=b>=c

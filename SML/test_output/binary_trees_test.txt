@@ -1,0 +1,184 @@
+Standard ML of New Jersey [Version 110.99.8; 32-bit; April 25, 2025]
+[opening binary_trees_test.sml]
+[opening testing.sml]
+val counter = ref 1 : int ref
+val failed = ref 0 : int ref
+[autoloading]
+[library $SMLNJ-BASIS/basis.cm is stable]
+[library $SMLNJ-BASIS/(basis.cm):basis-common.cm is stable]
+[autoloading done]
+val test = fn : string * bool -> unit
+val summary = fn : string -> unit
+val close = fn : real * real -> bool
+val closelist = fn : real list * real list -> bool
+val upto = fn : int * int -> int list
+val it = () : unit
+[opening binary_trees.sml]
+datatype 'a BinaryTree = bt of 'a * 'a BinaryTree * 'a BinaryTree | btempty
+val left_subtree = fn : 'a BinaryTree -> 'a BinaryTree
+val right_subtree = fn : 'a BinaryTree -> 'a BinaryTree
+exception label_has_nil_argument
+val label = fn : 'a BinaryTree -> 'a
+val lookup = fn : int BinaryTree * int -> bool
+val inorder = fn : 'a BinaryTree -> 'a list
+val preorder = fn : 'a BinaryTree -> 'a list
+val postorder = fn : 'a BinaryTree -> 'a list
+val Tree =
+  bt
+    (2,btempty,
+     bt (3,btempty,bt (7,bt (6,bt (#,#,#),btempty),bt (8,btempty,btempty))))
+  : int BinaryTree
+val Tree1 = bt (3,btempty,btempty) : int BinaryTree
+val Tree2 = bt (5,bt (1,btempty,btempty),btempty) : int BinaryTree
+val Tree3 = bt (7,bt (4,btempty,btempty),bt (12,btempty,btempty))
+  : int BinaryTree
+val Tree4 =
+  bt
+    ("*",
+     bt
+       ("/",bt ("-",bt ("7",btempty,btempty),bt ("a",btempty,btempty)),
+        bt ("5",btempty,btempty)),
+     bt
+       ("exp",bt ("+",bt ("a",btempty,btempty),bt ("b",btempty,btempty)),
+        bt ("3",btempty,btempty))) : string BinaryTree
+val Expression =
+  bt
+    ("+",
+     bt
+       ("*",bt ("+",bt ("2",btempty,btempty),bt ("5",btempty,btempty)),
+        bt ("*",bt ("3",btempty,btempty),bt ("4",btempty,btempty))),
+     bt ("*",bt ("1",btempty,btempty),bt ("6",btempty,btempty)))
+  : string BinaryTree
+val it = true : bool
+val it = false : bool
+val it = true : bool
+val it = false : bool
+val it = false : bool
+val it = [2,3,5,6,7,8] : int list
+val it = [2,3,7,6,5,8] : int list
+val it = [5,6,8,7,3,2] : int list
+val it = ["2","+","5","*","3","*","4","+","1","*","6"] : string list
+val it = ["+","*","+","2","5","*","3","4","*","1","6"] : string list
+val it = ["2","5","+","3","4","*","*","1","6","*","+"] : string list
+exception unknown_operator
+val evaluate = fn : string BinaryTree -> int
+val it = 90 : int
+val it = () : unit
+val sorted = fn : int list -> bool
+val lookupall = fn : int BinaryTree * int list -> bool
+val insert = fn : int BinaryTree * int -> int BinaryTree
+val insertall = fn : int BinaryTree * int list -> int BinaryTree
+Test 1 - PASS - left_subtree btempty = btempty
+Test 2 - PASS - right_subtree btempty = btempty
+Test 3 - PASS - left_subtree(Tree1) = btempty
+Test 4 - PASS - right_subtree(Tree1) = btempty
+Test 5 - PASS - left_subtree(Tree2) = bt(1,btempty,btempty)
+Test 6 - PASS - right_subtree(Tree2) = btempty
+Test 7 - PASS - left_subtree(Tree3) = bt(4,btempty,btempty)
+Test 8 - PASS - right_subtree(Tree3) = bt(12,btempty,btempty)
+Test 9 - PASS - left_subtree(Tree) = btempty
+Test 10 - PASS - right_subtree(right_subtree(right_subtree(Tree))) = bt(8,btempty,btempty)
+Test 11 - PASS - label(Tree) = 2
+Test 12 - PASS - label(Tree1) = 3
+Test 13 - PASS - label(Tree2) = 5
+Test 14 - PASS - label(Tree3) = 7
+Test 15 - PASS - label(Tree4) = "*"
+Test 16 - PASS - label(Expression) = "+"
+Test 17 - PASS - label(left_subtree(Tree3)) = 4
+Test 18 - PASS - label(right_subtree(Tree3)) = 12
+Test 19 - PASS - label(right_subtree(Tree)) = 3
+Test 20 - PASS - label(right_subtree(Tree4)) = "exp"
+Test 21 - PASS - label btempty raises the exception label_has_nil_argument
+Test 22 - PASS - label(left_subtree(Tree1)) raises the exception label_has_nil_argument
+Test 23 - PASS - lookup(Tree,6) = true
+Test 24 - PASS - lookup(Tree,1) = false
+Test 25 - PASS - lookup(Tree,8) = true
+Test 26 - PASS - lookup(Tree,9) = false
+Test 27 - PASS - lookup(btempty,6) = false
+Test 28 - PASS - lookup(Tree,2) = true (the root)
+Test 29 - PASS - lookup(Tree,3) = true
+Test 30 - PASS - lookup(Tree,5) = true (the deepest value)
+Test 31 - PASS - lookup(Tree,7) = true
+Test 32 - PASS - lookup(Tree,4) = false (between 2 values of the tree)
+Test 33 - PASS - lookup(Tree,0) = false
+Test 34 - PASS - lookup(Tree,~6) = false
+Test 35 - PASS - lookup(Tree,100) = false
+Test 36 - PASS - lookup(Tree1,3) = true
+Test 37 - PASS - lookup(Tree1,2) = false
+Test 38 - PASS - lookup(Tree1,4) = false
+Test 39 - PASS - lookup(Tree2,1) = true
+Test 40 - PASS - lookup(Tree2,5) = true
+Test 41 - PASS - lookup(Tree2,6) = false
+Test 42 - PASS - lookup(Tree3,4) = true
+Test 43 - PASS - lookup(Tree3,12) = true
+Test 44 - PASS - lookup(Tree3,7) = true
+Test 45 - PASS - lookup(Tree3,8) = false
+Test 46 - PASS - lookup finds all the values of inorder(Tree)
+Test 47 - PASS - lookup finds all the values of inorder(Tree3)
+Test 48 - PASS - inorder(btempty) = []
+Test 49 - PASS - inorder(Tree) = [2,3,5,6,7,8]
+Test 50 - PASS - inorder(Tree1) = [3]
+Test 51 - PASS - inorder(Tree2) = [1,5]
+Test 52 - PASS - inorder(Tree3) = [4,7,12]
+Test 53 - PASS - inorder(Tree4) = ["7","-","a","/","5","*","a","+","b","exp","3"]
+Test 54 - PASS - inorder(Expression) = ["2","+","5","*","3","*","4","+","1","*","6"]
+Test 55 - PASS - inorder of a binary search tree is sorted (Tree)
+Test 56 - PASS - inorder of a binary search tree is sorted (Tree3)
+Test 57 - PASS - preorder(btempty) = []
+Test 58 - PASS - preorder(Tree) = [2,3,7,6,5,8]
+Test 59 - PASS - preorder(Tree1) = [3]
+Test 60 - PASS - preorder(Tree2) = [5,1]
+Test 61 - PASS - preorder(Tree3) = [7,4,12]
+Test 62 - PASS - preorder(Tree4) = ["*","/","-","7","a","5","exp","+","a","b","3"]
+Test 63 - PASS - preorder(Expression) = ["+","*","+","2","5","*","3","4","*","1","6"]
+Test 64 - PASS - the first value of preorder is the root
+Test 65 - PASS - postorder(btempty) = []
+Test 66 - PASS - postorder(Tree) = [5,6,8,7,3,2]
+Test 67 - PASS - postorder(Tree1) = [3]
+Test 68 - PASS - postorder(Tree2) = [1,5]
+Test 69 - PASS - postorder(Tree3) = [4,12,7]
+Test 70 - PASS - postorder(Tree4) = ["7","a","-","5","/","a","b","+","3","exp","*"]
+Test 71 - PASS - postorder(Expression) = ["2","5","+","3","4","*","*","1","6","*","+"]
+Test 72 - PASS - the last value of postorder is the root
+Test 73 - PASS - the 3 traversals of Tree have 6 values
+Test 74 - PASS - the 3 traversals of Expression have 11 values
+val Big =
+  bt
+    (50,
+     bt
+       (30,bt (20,bt (10,btempty,btempty),btempty),
+        bt (40,bt (35,btempty,btempty),bt (45,btempty,btempty))),
+     bt
+       (70,bt (60,bt (55,btempty,btempty),bt (65,btempty,btempty)),
+        bt (80,bt (75,btempty,btempty),bt (90,bt (#,#,#),btempty))))
+  : int BinaryTree
+Test 75 - PASS - inorder(Big) has the 15 values that were inserted
+Test 76 - PASS - inorder(Big) is sorted
+Test 77 - PASS - inorder(Big) = [10,20,30,35,40,45,50,55,60,65,70,75,80,85,90]
+Test 78 - PASS - lookup finds the 15 values of Big
+Test 79 - PASS - lookup(Big,50) = true (the root)
+Test 80 - PASS - lookup(Big,10) = true (the smallest)
+Test 81 - PASS - lookup(Big,90) = true (the biggest)
+Test 82 - PASS - lookup(Big,5) = false (smaller than all the values)
+Test 83 - PASS - lookup(Big,95) = false (bigger than all the values)
+Test 84 - PASS - lookup(Big,42) = false
+Test 85 - PASS - lookup(Big,51) = false
+Test 86 - PASS - preorder(Big) starts with 50
+Test 87 - PASS - postorder(Big) ends with 50
+val Right =
+  bt (1,btempty,bt (2,btempty,bt (3,btempty,bt (4,btempty,bt (#,#,#)))))
+  : int BinaryTree
+Test 88 - PASS - inorder of the tree with 1 to 100 = upto(1,100)
+Test 89 - PASS - preorder of the tree with 1 to 100 = upto(1,100)
+Test 90 - PASS - postorder of the tree with 1 to 100 = rev(upto(1,100))
+Test 91 - PASS - lookup finds 1 to 100 in the tree
+Test 92 - PASS - lookup does not find 101 in the tree
+Test 93 - PASS - evaluate(Expression) = 90
+Test 94 - PASS - evaluate(Expression) = (2+5)*(3*4) + 1*6
+Test 95 - PASS - evaluate(btempty) = 0
+Test 96 - PASS - evaluate of the leaf 7 = 7
+Test 97 - PASS - evaluate of 8 - 3 = 5
+Test 98 - PASS - evaluate of 8 / 2 = 4
+Test 99 - PASS - evaluate of 2 exp 3 raises the exception unknown_operator
+binary_trees_test: 99 tests, 0 failed
+- - 

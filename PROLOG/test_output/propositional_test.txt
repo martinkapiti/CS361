@@ -1,0 +1,12 @@
+Test 1 - PASS - e is true
+Test 2 - PASS - f is true
+Test 3 - PASS - b is true
+Test 4 - PASS - a is true (a <- e,f)
+Test 5 - PASS - c is true (c <- a,b), it is the goal of the slide
+Test 6 - PASS - a,b is true
+Test 7 - PASS - e,f,b is true
+Test 8 - PASS - c,a,e,f,b is true
+Test 9 - PASS - c is proved only one time
+Test 10 - PASS - d can not be proved
+Test 11 - PASS - c,d can not be proved
+propositional_test: 11 tests, 0 failed

@@ -1,0 +1,28 @@
+// Scanner test: identifiers and keywords
+// Keywords with different capitalization should be identifiers
+If
+IF
+WHILE
+Bool
+Main
+VOID
+Integer
+// Identifiers that start with a keyword
+iff
+mainly
+whileLoop
+int1
+integers
+voidmain
+booleans
+elsewhere
+// Long identifiers and digits
+thisIsAVeryLongIdentifierName
+a1b2c3
+Z
+z9
+// Characters that are not allowed in identifiers
+a_b
+_a
+my$var
+a.b

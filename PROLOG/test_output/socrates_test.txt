@@ -1,0 +1,9 @@
+Test 1 - PASS - mortal(socrates) is true
+Test 2 - PASS - man(socrates) is true
+Test 3 - PASS - mortal(X) gives only X = socrates
+Test 4 - PASS - man(X) gives only X = socrates
+Test 5 - PASS - mortal(plato) is false
+Test 6 - PASS - man(plato) is false
+Test 7 - PASS - mortal(zeus) is false
+Test 8 - PASS - man(X) = man(socrates) gives X = socrates
+socrates_test: 8 tests, 0 failed

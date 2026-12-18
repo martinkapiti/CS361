@@ -1,0 +1,8 @@
+// Scanner test: tokens written with no whitespace between them
+void main(){integer a,b;a:=b+1;}
+a+b*c-d/e
+if(a<b){x:=1;}else{x:=2;}
+while(i<=10)i:=i+1;
+x:=(a+b)*(c-d);
+!a&&b||c
+a!=b==c

@@ -1,0 +1,144 @@
+Standard ML of New Jersey [Version 110.99.8; 32-bit; April 25, 2025]
+[opening errors_test.sml]
+[autoloading]
+[library $smlnj/compiler/current.cm is stable]
+[library $smlnj/compiler/x86.cm is stable]
+[library $smlnj/viscomp/x86.cm is stable]
+[library $smlnj/viscomp/core.cm is stable]
+[library $smlnj/MLRISC/MLRISC.cm is stable]
+[library $SMLNJ-MLRISC/MLRISC.cm is stable]
+[library $smlnj-lib.cm(=$SMLNJ-LIB/Util)/smlnj-lib.cm is stable]
+[library $basis.cm(=$SMLNJ-BASIS)/basis.cm is stable]
+[library $basis.cm(=$SMLNJ-BASIS)/(basis.cm):basis-common.cm is stable]
+[library $compiler/(core.cm):Library/const-arith/sources.cm is stable]
+[library $smlnj/viscomp/basics.cm is stable]
+[library $smlnj/smlnj-lib/pp-lib.cm is stable]
+[library $SMLNJ-LIB/PP/pp-lib.cm is stable]
+[library $smlnj/MLRISC/Lib.cm is stable]
+[library $SMLNJ-MLRISC/Lib.cm is stable]
+[library $smlnj/viscomp/debugprof.cm is stable]
+[library $smlnj/viscomp/elabdata.cm is stable]
+[library $smlnj/viscomp/execute.cm is stable]
+[library $smlnj/viscomp/parser.cm is stable]
+[library $smlnj/viscomp/elaborate.cm is stable]
+[library $smlnj/MLRISC/Control.cm is stable]
+[library $SMLNJ-MLRISC/Control.cm is stable]
+[library $controls-lib.cm(=$SMLNJ-LIB/Controls)/controls-lib.cm is stable]
+[library $smlnj/smlnj-lib/controls-lib.cm is stable]
+[library $smlnj/MLRISC/Graphs.cm is stable]
+[library $SMLNJ-MLRISC/Graphs.cm is stable]
+[library $smlnj/MLRISC/Visual.cm is stable]
+[library $SMLNJ-MLRISC/Visual.cm is stable]
+[library $smlnj/MLRISC/IA32.cm is stable]
+[library $SMLNJ-MLRISC/IA32.cm is stable]
+[autoloading done]
+val try = fn : string -> unit
+
+- fun double(x) = 2*x;
+val double = fn : int -> int
+
+- double(2.0);
+<instream>:1.2-1.13 Error: operator and operand do not agree [tycon mismatch]
+  operator domain: int
+  operand:         real
+  in expression:
+    double 2.0
+
+- val t3 = (7,8.0,"nine");
+val t3 = (7,8,"nine") : int * real * string
+
+- #4(t3);
+<instream>:1.2-1.8 Error: operator and operand do not agree [record labels]
+  operator domain: {4:'Y; 'Z}
+  operand:         int * real * string
+  in expression:
+    (fn {4=4,...} => 4) t3
+
+- [1,[2]];
+<instream>:1.2-1.9 Error: operator and operand do not agree [overload - bad instantiation]
+  operator domain: 'Z[INT] * 'Z[INT] list
+  operand:         'Z[INT] * 'Y[INT] list list
+  in expression:
+    1 :: (2 :: nil) :: nil
+
+- [1]::[2,3];
+<instream>:1.2-1.12 Error: operator and operand do not agree [overload - bad instantiation]
+  operator domain: 'Z[INT] list * 'Z[INT] list list
+  operand:         'Z[INT] list * 'Y[INT] list
+  in expression:
+    (1 :: nil) :: 2 :: 3 :: nil
+
+- fun concat(x,y) = if x=[] then y else hd(x)::concat(tl(x),y);
+<instream>:1.24 Warning: calling polyEqual
+val concat = fn : ''a list * ''a list -> ''a list
+
+- concat([],[]);
+<instream>:1.2-1.15 Warning: type vars not generalized because of
+   value restriction are instantiated to dummy types (X1,X2,...)
+val it = [] : ?.X1 list
+
+- fun reverse(L) = if L = nil then nil else reverse(tl(L)) @ [hd(L)];
+<instream>:1.24 Warning: calling polyEqual
+val reverse = fn : ''a list -> ''a list
+
+- reverse nil;
+<instream>:1.2-1.13 Warning: type vars not generalized because of
+   value restriction are instantiated to dummy types (X1,X2,...)
+val it = [] : ?.X1 list
+
+- 1.2 = 1.2;
+<instream>:1.2-1.11 Error: operator and operand do not agree [equality type required]
+  operator domain: ''Z * ''Z
+  operand:         real * real
+  in expression:
+    1.2 = 1.2
+
+- reverse [1.0,2.0,3.0];
+<instream>:1.2-1.23 Error: operator and operand do not agree [equality type required]
+  operator domain: ''Z list
+  operand:         real list
+  in expression:
+    reverse (1.0 :: 2.0 :: 3.0 :: nil)
+
+- fun reverse1slide(nil) = nil | reverse1slide(x::L) = reverse(L) @ [x];
+val reverse1slide = fn : ''a list -> ''a list
+
+- reverse1slide [1.0,2.0,3.0];
+<instream>:1.2-1.29 Error: operator and operand do not agree [equality type required]
+  operator domain: ''Z list
+  operand:         real list
+  in expression:
+    reverse1slide (1.0 :: 2.0 :: 3.0 :: nil)
+
+- fun max(x:int,y:int,z:int) = if ((x>y) andalso (x>z)) then x else (if (y>z) then y else z);
+val max = fn : int * int * int -> int
+
+- max(3,2);
+<instream>:1.2-1.10 Error: operator and operand do not agree [tycon mismatch]
+  operator domain: int * int * int
+  operand:         'Z[INT] * 'Y[INT]
+  in expression:
+    max (3,2)
+
+- 3 + 2.0;
+<instream>:1.2-1.9 Error: operator and operand do not agree [overload - bad instantiation]
+  operator domain: 'Z[INT] * 'Z[INT]
+  operand:         'Z[INT] * real
+  in expression:
+    3 + 2.0
+
+- if true then 1 else "one";
+<instream>:1.2-1.27 Error: types of if branches do not agree [overload - bad instantiation]
+  then branch: 'Z[INT]
+  else branch: string
+  in expression:
+    if true then 1 else "one"
+
+- four;
+<instream>:1.2-1.6 Error: unbound variable or constructor: four
+
+- sqrt(2.0);
+<instream>:1.2-1.6 Error: unbound variable or constructor: sqrt
+
+errors_test: done
+- - 

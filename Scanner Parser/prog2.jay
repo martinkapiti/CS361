@@ -1,0 +1,52 @@
+// Test for the KAY parser
+// The programs of the class testing document, written in KAY, in one program
+
+void main () {
+	integer i, n, x, y, max;
+	int j;
+	bool b1, b2, b3;
+
+	// assignment
+	i := 7;
+
+	// ||, && and !
+	b1 := True;
+	b2 := False;
+	b3 := b1 || b2 && !b3;
+
+	// if with an else
+	if (b1 == True)
+	{ b2 := True; }
+	else
+	{ b2 := False; }
+
+	// if without an else
+	if (i <> n) i := n;
+
+	// != is accepted as well as <>
+	if (i != n) i := n;
+
+	// while
+	n := 10;
+	while (i < n) {
+		i := i + 1;
+	}
+
+	// max of 2 integers
+	if (x > y) {
+		max := x;
+	}
+	else {
+		max := y;
+	}
+
+	// precedence of the operators and parentheses
+	j := (x + y) * 2 - i / n;
+	b3 := x <= y || x >= max;
+
+	// skip statement
+	;
+
+	// This is a semantical error. It is not detected during the parsing.
+	x := True;
+}

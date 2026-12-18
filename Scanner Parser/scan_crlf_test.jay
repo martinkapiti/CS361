@@ -1,0 +1,5 @@
+// Scanner test: Windows line endings (CRLF)
+void main () {
+    integer x;
+    x := 10; // comment
+}

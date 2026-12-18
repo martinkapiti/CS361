@@ -1,0 +1,44 @@
+Test 1 - PASS - member(1,[1,2,3]) is true (the head)
+Test 2 - PASS - member(2,[1,2,3]) is true (in the middle)
+Test 3 - PASS - member(3,[1,2,3]) is true (the last one)
+Test 4 - PASS - member(4,[1,2,3]) is false
+Test 5 - PASS - member(a,[]) is false (nothing is a member of the empty list)
+Test 6 - PASS - member(a,[a]) is true
+Test 7 - PASS - member(b,[a]) is false
+Test 8 - PASS - member(tom,[john,mary,tom]) is true
+Test 9 - PASS - member([1,2],[[3],[1,2]]) is true (a list of lists)
+Test 10 - PASS - member(1,[[1,2],[3]]) is false (1 is inside a list of the list)
+Test 11 - PASS - member(X,[a,b,c]) gives X = a, X = b and X = c
+Test 12 - PASS - member(X,[]) gives no answer
+Test 13 - PASS - member(a,[a,b,a]) is proved 2 times because a is there 2 times
+Test 14 - PASS - member(X,[1,2,3]),X>1 gives X = 2 and X = 3
+Test 15 - PASS - member(a,[X,b]) gives X = a
+Test 16 - PASS - append1([english,russian],[spanish],L) gives L = [english,russian,spanish]
+Test 17 - PASS - append1([],[],L) gives L = []
+Test 18 - PASS - append1([],[1,2],L) gives L = [1,2]
+Test 19 - PASS - append1([1,2],[],L) gives L = [1,2]
+Test 20 - PASS - append1([1],[2],L) gives L = [1,2]
+Test 21 - PASS - append1([1,2],[3,4,5],L) gives L = [1,2,3,4,5]
+Test 22 - PASS - append1([a,b],[a,b],L) gives L = [a,b,a,b]
+Test 23 - PASS - append1([[1],[2]],[[3]],L) gives L = [[1],[2],[3]]
+Test 24 - PASS - append1([1,2],[3],L) gives only one answer
+Test 25 - PASS - append1([1,2],[3],[1,2,3]) is true
+Test 26 - PASS - append1([1,2],[3],[1,2]) is false
+Test 27 - PASS - append1([1,2],[3],[3,1,2]) is false
+Test 28 - PASS - append1(X,[3],[1,2,3]) gives X = [1,2]
+Test 29 - PASS - append1([1],Y,[1,2,3]) gives Y = [2,3]
+Test 30 - PASS - append1(X,[9],[1,2,3]) gives no answer
+Test 31 - PASS - append1(X,Y,[1,2]) gives the 3 ways to cut [1,2] in 2 lists
+Test 32 - PASS - append1([1,2,3],[4,5],L) is the same as append([1,2,3],[4,5],L)
+Test 33 - PASS - append1 of [1..500] and [501..1000] gives [1..1000]
+Test 34 - PASS - member(spanish,L) is true for the L of append1([english,russian],[spanish],L)
+Trace of append1([english,russian],[spanish],L):
+%     append1/3 [user]: [all]
+[Thread main]  T [34] Call: append1([english, russian], [spanish], _20290)
+[Thread main]  T [41] Call: append1([russian], [spanish], _21304)
+[Thread main]  T [48] Call: append1([], [spanish], _22262)
+[Thread main]  T [48 +0.0ms] Exit: append1([], [spanish], [spanish])
+[Thread main]  T [41 +0.1ms] Exit: append1([russian], [spanish], [russian, spanish])
+[Thread main]  T [34 +0.1ms] Exit: append1([english, russian], [spanish], [english, russian, spanish])
+%     append1/3 [user] Not tracing
+list_functions_test: 34 tests, 0 failed

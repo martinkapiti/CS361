@@ -1,0 +1,52 @@
+Test 1 - PASS - f(0,Y) gives Y = 1
+Test 2 - PASS - f(0,Y) gives only one answer thanks to the cut
+Test 3 - PASS - f(3,Y) gives Y = 5
+Test 4 - PASS - f(1,Y) gives Y = 5
+Test 5 - PASS - f(100,Y) gives only Y = 5
+Test 6 - PASS - f(0,1) is true
+Test 7 - PASS - f(7,5) is true
+Test 8 - PASS - f(7,1) is false
+Test 9 - PASS - f(7,6) is false
+Test 10 - PASS - f(-2,Y) gives Y = 5
+Test 11 - PASS - f(a,Y) gives Y = 5
+Test 12 - PASS - f(0,5) is true (it should be false)
+Test 13 - PASS - bsort([5,2,3,1],Ans) gives Ans = [1,2,3,5]
+Test 14 - PASS - bsort([5,2,3,1],Ans) gives only one answer
+Test 15 - PASS - bsort([2,5,3,1],Ans) gives Ans = [1,2,3,5]
+Test 16 - PASS - bsort([2,3,5,1],Ans) gives Ans = [1,2,3,5]
+Test 17 - PASS - bsort([2,3,1,5],Ans) gives Ans = [1,2,3,5]
+Test 18 - PASS - bsort([2,1,3,5],Ans) gives Ans = [1,2,3,5]
+Test 19 - PASS - bsort([1,2,3,5],Ans) gives Ans = [1,2,3,5]
+Test 20 - PASS - bsort([],S) gives S = []
+Test 21 - PASS - bsort([1],S) gives S = [1]
+Test 22 - PASS - bsort([1,2],S) gives S = [1,2]
+Test 23 - PASS - bsort([2,1],S) gives S = [1,2]
+Test 24 - PASS - bsort([1,2,3,4,5],S) gives S = [1,2,3,4,5]
+Test 25 - PASS - bsort([5,4,3,2,1],S) gives S = [1,2,3,4,5]
+Test 26 - PASS - bsort([3,1,3,1],S) gives S = [1,1,3,3]
+Test 27 - PASS - bsort([2,2,2],S) gives S = [2,2,2]
+Test 28 - PASS - bsort([0,-5,3,-1],S) gives S = [-5,-1,0,3]
+Test 29 - PASS - bsort([2.5,1,3,0.5],S) gives S = [0.5,1,2.5,3]
+Test 30 - PASS - bsort([2,1],[1,2]) is true
+Test 31 - PASS - bsort([2,1],[2,1]) is false
+Test 32 - PASS - bsort([3,1,2],[1,3,2]) is false
+Test 33 - PASS - bsort gives the same answer as msort for [4,8,1,9,4,2,7,0,6,3]
+Test 34 - PASS - bsort of [30,29,...,1] gives [1,2,...,30]
+Test 35 - PASS - bsort keeps the number of elements
+Test 36 - PASS - bsort([b,a],S) gives an error because it only sorts numbers
+Trace of bsort([5,2,3,1],Ans):
+%     bsort/2 [user]: [all]
+[Thread main]  T [34] Call: bsort([5, 2, 3, 1], _19856)
+[Thread main]  T [41] Call: bsort([2, 5, 3, 1], _19856)
+[Thread main]  T [48] Call: bsort([2, 3, 5, 1], _19856)
+[Thread main]  T [55] Call: bsort([2, 3, 1, 5], _19856)
+[Thread main]  T [62] Call: bsort([2, 1, 3, 5], _19856)
+[Thread main]  T [69] Call: bsort([1, 2, 3, 5], _19856)
+[Thread main]  T [69 +0.0ms] Exit: bsort([1, 2, 3, 5], [1, 2, 3, 5])
+[Thread main]  T [62 +0.1ms] Exit: bsort([2, 1, 3, 5], [1, 2, 3, 5])
+[Thread main]  T [55 +0.1ms] Exit: bsort([2, 3, 1, 5], [1, 2, 3, 5])
+[Thread main]  T [48 +0.1ms] Exit: bsort([2, 3, 5, 1], [1, 2, 3, 5])
+[Thread main]  T [41 +0.2ms] Exit: bsort([2, 5, 3, 1], [1, 2, 3, 5])
+[Thread main]  T [34 +0.3ms] Exit: bsort([5, 2, 3, 1], [1, 2, 3, 5])
+%     bsort/2 [user] Not tracing
+cut_test: 36 tests, 0 failed

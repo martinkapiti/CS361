@@ -1,0 +1,31 @@
+Test 1 - PASS - p(edward7,george5) is true
+Test 2 - PASS - p(victoria,edward7) is true
+Test 3 - PASS - p(alexandra,george5) is true
+Test 4 - PASS - p(george6,elizabeth2) is true
+Test 5 - PASS - p(george5,george6) is true
+Test 6 - PASS - there are 5 facts for p
+Test 7 - PASS - p(george5,edward7) is false (it is the other way)
+Test 8 - PASS - p(victoria,george5) is false (she is the grandparent)
+Test 9 - PASS - p(victoria,victoria) is false
+Test 10 - PASS - g(victoria,george5) is true
+Test 11 - PASS - p(victoria,edward7),p(edward7,george5) is true
+Test 12 - PASS - p(victoria,Z),p(Z,george5) gives Z = edward7
+Test 13 - PASS - g(edward7,george6) is true
+Test 14 - PASS - g(alexandra,george6) is true
+Test 15 - PASS - g(george5,elizabeth2) is true
+Test 16 - PASS - g(victoria,edward7) is false
+Test 17 - PASS - g(george5,george6) is false
+Test 18 - PASS - g(victoria,george6) is false
+Test 19 - PASS - g(victoria,elizabeth2) is false
+Test 20 - PASS - g(george5,victoria) is false
+Test 21 - PASS - g(victoria,victoria) is false
+Test 22 - PASS - g(victoria,X) gives only X = george5
+Test 23 - PASS - g(edward7,X) gives only X = george6
+Test 24 - PASS - g(george5,X) gives only X = elizabeth2
+Test 25 - PASS - g(george6,X) gives no answer
+Test 26 - PASS - g(elizabeth2,X) gives no answer
+Test 27 - PASS - g(X,george6) gives X = edward7 and X = alexandra
+Test 28 - PASS - g(X,elizabeth2) gives only X = george5
+Test 29 - PASS - g(X,victoria) gives no answer
+Test 30 - PASS - g(X,Y) gives the 4 grandparent pairs
+royal_family_test: 30 tests, 0 failed

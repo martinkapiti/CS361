@@ -1,0 +1,111 @@
+Test 1 - PASS - 3 is an integer
+Test 2 - PASS - 2.5 is a float
+Test 3 - PASS - "Hello" is a string
+Test 4 - PASS - "Hello" has 5 characters
+Test 5 - PASS - "" has 0 characters
+Test 6 - PASS - X is 4+5 gives X = 9
+Test 7 - PASS - X = 4+5 does not compute, X is the term 4+5
+Test 8 - PASS - 9 is 4+5 is true
+Test 9 - PASS - 8 is 4+5 is false
+Test 10 - PASS - X is Y+1 gives an error when Y has no value
+Test 11 - PASS - X is 7-10 gives X = -3
+Test 12 - PASS - X is 4+5 gives X = 9
+Test 13 - PASS - X is 6*7 gives X = 42
+Test 14 - PASS - X is 7/2 gives X = 3.5
+Test 15 - PASS - X is 8/2 gives X = 4
+Test 16 - PASS - X is 2^10 gives X = 1024
+Test 17 - PASS - X is 7 mod 2 gives X = 1
+Test 18 - PASS - X is 10 mod 5 gives X = 0
+Test 19 - PASS - X is abs(-5) gives X = 5
+Test 20 - PASS - X is abs(5) gives X = 5
+Test 21 - PASS - X is min(3,7) gives X = 3
+Test 22 - PASS - X is max(3,7) gives X = 7
+Test 23 - PASS - X is sign(-4) gives X = -1
+Test 24 - PASS - X is sign(4) gives X = 1
+Test 25 - PASS - X is sign(0) gives X = 0
+Test 26 - PASS - X is random(10) gives an integer from 0 to 9
+Test 27 - PASS - X is sqrt(16) gives X = 4.0
+Test 28 - PASS - X is sin(pi/2) gives X = 1.0
+Test 29 - PASS - X is sin(0) gives X = 0.0
+Test 30 - PASS - X is cos(0) gives X = 1.0
+Test 31 - PASS - X is tan(0) gives X = 0.0
+Test 32 - PASS - X is log(1) gives X = 0.0
+Test 33 - PASS - X is exp(0) gives X = 1.0
+Test 34 - PASS - X is log(exp(2)) gives X = 2.0
+Test 35 - PASS - X is 2+3*4 gives X = 14 (* is done before +)
+Test 36 - PASS - X is (2+3)*4 gives X = 20
+Test 37 - PASS - 2+3 =:= 5 is true
+Test 38 - PASS - 2+3 =:= 6 is false
+Test 39 - PASS - 2.0 =:= 2 is true
+Test 40 - PASS - 2+3 =\= 6 is true
+Test 41 - PASS - 2+3 =\= 5 is false
+Test 42 - PASS - a \== b is true
+Test 43 - PASS - a \== a is false
+Test 44 - PASS - 2+3 \== 5 is true because 2+3 is not computed
+Test 45 - PASS - 3 > 2 is true
+Test 46 - PASS - 2 > 3 is false
+Test 47 - PASS - 3 > 3 is false
+Test 48 - PASS - 2 < 3 is true
+Test 49 - PASS - 3 < 2 is false
+Test 50 - PASS - 3 >= 3 is true
+Test 51 - PASS - 4 >= 3 is true
+Test 52 - PASS - 2 >= 3 is false
+Test 53 - PASS - 3 =< 3 is true
+Test 54 - PASS - 2 =< 3 is true
+Test 55 - PASS - 4 =< 3 is false
+Test 56 - PASS - 2+2 < 2*3 is true (the 2 sides are computed)
+Test 57 - PASS - a < 3 gives an error because a is not a number
+Test 58 - PASS - var(X) is true when X has no value
+Test 59 - PASS - var(X) is false after X = 5
+Test 60 - PASS - var(a) is false
+Test 61 - PASS - nonvar(a) is true
+Test 62 - PASS - nonvar(X) is false when X has no value
+Test 63 - PASS - nonvar(X) is true after X = 5
+Test 64 - PASS - integer(3) is true
+Test 65 - PASS - integer(2.5) is false
+Test 66 - PASS - integer(a) is false
+Test 67 - PASS - float(2.5) is true
+Test 68 - PASS - float(3) is false
+Test 69 - PASS - number(5) is true
+Test 70 - PASS - number(2.5) is true
+Test 71 - PASS - number(a) is false
+Test 72 - PASS - number("5") is false
+Test 73 - PASS - atom(mary) is true
+Test 74 - PASS - atom(3) is false
+Test 75 - PASS - atom("Hello") is false
+Test 76 - PASS - atom(X) is false when X has no value
+Test 77 - PASS - atom(likes(john,mary)) is false
+Test 78 - PASS - string("Hello") is true
+Test 79 - PASS - string(hello) is false
+Test 80 - PASS - string(5) is false
+Test 81 - PASS - [] is a list with 0 elements
+Test 82 - PASS - [X,Y] is a list with 2 elements
+Test 83 - PASS - [X,Y] = [1,2] gives X = 1 and Y = 2
+Test 84 - PASS - [X,Y] = [1,2,3] is false
+Test 85 - PASS - [_,_,Y] is a list with 3 elements
+Test 86 - PASS - [_,_,Y] = [a,b,c] gives Y = c
+Test 87 - PASS - [X|Y] = [1,2,3] gives X = 1 and Y = [2,3]
+Test 88 - PASS - [X|Y] = [1] gives X = 1 and Y = []
+Test 89 - PASS - [X|Y] = [] is false (the empty list has no head)
+Test 90 - PASS - [1|[2,3]] is the same as [1,2,3]
+Test 91 - PASS - append([1,2],[3],L) gives L = [1,2,3]
+Test 92 - PASS - append([],[],L) gives L = []
+Test 93 - PASS - append(X,[3],[1,2,3]) gives X = [1,2]
+Test 94 - PASS - append([1],Y,[1,2,3]) gives Y = [2,3]
+Test 95 - PASS - append(X,Y,[1,2]) gives 3 answers
+Test 96 - PASS - length([a,b,c],N) gives N = 3
+Test 97 - PASS - length([],N) gives N = 0
+Test 98 - PASS - length([a,b,c],3) is true
+Test 99 - PASS - length([a,b,c],2) is false
+Test 100 - PASS - length(L,2) gives a list with 2 variables
+Test 101 - PASS - reverse([1,2,3],L) gives L = [3,2,1]
+Test 102 - PASS - reverse([],L) gives L = []
+Test 103 - PASS - reverse([a],L) gives L = [a]
+Test 104 - PASS - member(2,[1,2,3]) is true
+Test 105 - PASS - member(4,[1,2,3]) is false
+Test 106 - PASS - member(X,[a,b,c]) gives X = a, X = b and X = c
+Test 107 - PASS - sort([3,1,2],L) gives L = [1,2,3]
+Test 108 - PASS - sort([3,1,2,3,1],L) gives L = [1,2,3] (no duplicates)
+Test 109 - PASS - sort([],L) gives L = []
+Test 110 - PASS - sort([b,a,c,a],L) gives L = [a,b,c]
+builtins_test: 110 tests, 0 failed
