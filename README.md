@@ -49,19 +49,6 @@ each one):
 - `evaluate` in `binary_trees.sml` is extra, it's not on the slides. The slides
   just say it would be easy to add
 
-The Haskell, C, Scheme, etc. code on the slides isn't here since it's not SML.
-
-### Running it
-
-You need SML/NJ (I used 110.99.8).
-
-```
-sml functions_test.sml
-```
-
-Ctrl+Z then Enter gets you out of SML. Or just double click `run_tests.bat` to
-run everything. The output gets saved in [SML/test_output](SML/test_output).
-
 ### Testing
 
 Every test prints a line like this:
@@ -112,21 +99,6 @@ Different from the slides:
 - `f(X,5) :-.` doesn't work in Prolog, it's `f(_,5).`
 - the 2 versions of f (with and without the cut) have the same name, so they
   are in 2 files, `functions.pl` and `cut.pl`
-
-### Running it
-
-You need SWI-Prolog (I used 11.0.3).
-
-```
-swipl -g halt likes_test.pl
-```
-
-Use `swipl likes.pl` to type the goals yourself. Or double click
-`run_tests.bat` to run everything. The output gets saved in
-[PROLOG/test_output](PROLOG/test_output).
-
-If `swipl` isn't found, use the full path:
-`"C:\Program Files\swipl\bin\swipl.exe"`
 
 ### Testing
 
